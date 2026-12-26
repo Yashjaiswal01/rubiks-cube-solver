@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubik's Cube Solver</title>
+<meta name="description" content="Enter any Rubik's Cube and follow the solution move by move in 3D.">
+<meta name="author" content="Yash Jaiswal">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Rubik's Cube Solver</h1>
+  <a href="https://github.com/Yashjaiswal01/rubiks-cube-solver">by Yash Jaiswal</a>
+</header>
+<main>
+  <section class="stage" aria-label="Cube">
+    <div id="scene" class="scene"><div id="cube" class="cube"></div></div>
+    <button id="flip" class="quiet flip" aria-pressed="false">See the back</button>
+    <div class="player">
+      <p id="now" class="now" role="status"></p>
+      <div class="transport">
+        <button id="first" aria-label="Back to the start">&#8676;</button>
+        <button id="prev" aria-label="Previous move">&larr;</button>
+        <button id="play" class="main">Play</button>
+        <button id="next" aria-label="Next move">&rarr;</button>
+        <label>Speed
+          <select id="speed"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="180">Fast</option></select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Controls">
+    <div class="tabs" role="group" aria-label="How to set the cube">
+      <button id="tab-scramble" aria-pressed="true">Scramble</button>
+      <button id="tab-paint" aria-pressed="false">Enter my cube</button>
+    </div>
+
+    <div id="scramble-pane">
+      <div class="row">
+        <button id="shuffle">Shuffle</button>
+        <button id="reset" class="quiet">Reset</button>
+      </div>
+      <div class="pad" id="pad" role="group" aria-label="Turn a face"></div>
+      <form id="moves-form">
+        <label for="moves-input">Or type a scramble</label>
+        <div class="row"><input id="moves-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="R U2 F' L D"><button>Apply</button></div>
+      </form>
+    </div>
+
+    <div id="paint-pane" hidden>
+      <p>Hold your cube with <b>white on top</b> and <b>green facing you</b>. Pick a colour, then tap the squares to match.</p>
+      <div id="palette" class="palette" role="group" aria-label="Colours"></div>
+      <div id="net" class="net"></div>
+      <button id="clear" class="quiet">Clear all squares</button>
+    </div>
+
+    <button id="solve" class="main solve">Solve</button>
+    <p id="message" class="message" role="alert"></p>
+    <div id="solution" hidden>
+      <h2 id="count"></h2>
+      <ol id="steps" class="steps"></ol>
+      <p id="stats" class="stats"></p>
+    </div>
+  </section>
+</main>
+<script src="js/cube.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
